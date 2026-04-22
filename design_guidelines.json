@@ -1,0 +1,129 @@
+{
+  "theme": "dark",
+  "archetype": "5 (Jewel & Luxury / Cinematic)",
+  "context": "React Native Expo Mobile App (hybrid_fullstack). No HTML/CSS/className. Use StyleSheet.create().",
+  "colors": {
+    "background_base": "#05050A",
+    "surface_1": "#0D0D16",
+    "surface_2": "#161622",
+    "surface_3": "#1F1F30",
+    "primary_brand": "#4829B2",
+    "primary_brand_light": "#6B4BDB",
+    "text_primary": "#F0F0F8",
+    "text_secondary": "#8A8A9D",
+    "accent_star": "#FFD700",
+    "border": "#1C1C28",
+    "error": "#FF3B30",
+    "success": "#34C759",
+    "overlay": "rgba(5, 5, 10, 0.7)"
+  },
+  "typography": {
+    "h1": { "fontSize": 32, "fontWeight": "900", "letterSpacing": -1.5, "color": "#F0F0F8" },
+    "h2": { "fontSize": 24, "fontWeight": "800", "letterSpacing": -1, "color": "#F0F0F8" },
+    "h3": { "fontSize": 18, "fontWeight": "700", "letterSpacing": -0.5, "color": "#F0F0F8" },
+    "body": { "fontSize": 16, "fontWeight": "400", "lineHeight": 24, "color": "#F0F0F8" },
+    "body_small": { "fontSize": 14, "fontWeight": "400", "lineHeight": 20, "color": "#8A8A9D" },
+    "label": { "fontSize": 12, "fontWeight": "800", "textTransform": "uppercase", "letterSpacing": 1.5, "color": "#8A8A9D" }
+  },
+  "spacing": {
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48,
+    "4xl": 64
+  },
+  "layout_patterns": {
+    "screen_container": { "flex": 1, "backgroundColor": "#05050A" },
+    "horizontal_list_content": { "paddingLeft": 16, "paddingRight": 16, "paddingBottom": 24, "gap": 12 },
+    "card": { "backgroundColor": "#0D0D16", "borderRadius": 16, "padding": 16, "borderWidth": 1, "borderColor": "#1C1C28" },
+    "fab_container": {
+      "position": "absolute",
+      "bottom": 24,
+      "alignSelf": "center",
+      "width": 64,
+      "height": 64,
+      "borderRadius": 32,
+      "backgroundColor": "#4829B2",
+      "justifyContent": "center",
+      "alignItems": "center",
+      "shadowColor": "#4829B2",
+      "shadowOffset": { "width": 0, "height": 8 },
+      "shadowOpacity": 0.6,
+      "shadowRadius": 16,
+      "elevation": 10,
+      "zIndex": 999
+    }
+  },
+  "components": {
+    "GamePoster": {
+      "aspectRatio": "2:3",
+      "width": 120,
+      "height": 180,
+      "borderRadius": 12,
+      "backgroundColor": "#161622",
+      "borderWidth": 1,
+      "borderColor": "#1C1C28",
+      "overflow": "hidden"
+    },
+    "ReviewCard": {
+      "layout": "Column",
+      "header": "Row with Avatar (size 32), Username, and Star Rating component",
+      "body": "Text body with standard padding top 12",
+      "footer": "Row with Like/Comment counters and action icons. Border top 1px solid #1C1C28",
+      "gap": 12
+    },
+    "BottomTabBar": {
+      "height": 80,
+      "backgroundColor": "#05050A",
+      "borderTopWidth": 1,
+      "borderTopColor": "#1C1C28",
+      "paddingBottom": 20,
+      "flexDirection": "row",
+      "justifyContent": "space-around",
+      "alignItems": "center"
+    },
+    "ButtonPrimary": {
+      "height": 56,
+      "borderRadius": 28,
+      "backgroundColor": "#4829B2",
+      "justifyContent": "center",
+      "alignItems": "center",
+      "paddingHorizontal": 24
+    }
+  },
+  "images": {
+    "hero_backgrounds": [
+      {
+        "url": "https://static.prod-images.emergentagent.com/jobs/2929457a-949a-4414-9c1e-676a828f38d1/images/05df8021b6224511a6f1a293e97fb5b6f06dddfa7c4a366393198362a3f79f44.png",
+        "description": "Abstract dark blue-purple cinematic glowing background",
+        "category": "Login screen background, Profile header background (use with absolute positioning and opacity 0.4)"
+      },
+      {
+        "url": "https://static.prod-images.emergentagent.com/jobs/2929457a-949a-4414-9c1e-676a828f38d1/images/2c50b91e20bf31010c07fb81877831c12f179ad2dca17e9a3df861919a42b0a5.png",
+        "description": "Cinematic portrait of a modern gaming setup",
+        "category": "Empty state for Community feed, or Onboarding screen graphic"
+      }
+    ],
+    "game_placeholders": [
+      {
+        "url": "https://images.unsplash.com/photo-1543328011-2272b1a4a00b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2ODl8MHwxfHNlYXJjaHwyfHxjaW5lbWF0aWMlMjBnYW1pbmclMjBjb250cm9sbGVyJTIwZGFya3xlbnwwfHx8fDE3NzYyNzgzMTl8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Black multimedia controller",
+        "category": "Fallback for missing game cover art (Resize to 2:3 aspect ratio)"
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "CRITICAL: This is a React Native Expo application. DO NOT use HTML tags (div, span), CSS files, className, or Tailwind.",
+    "CRITICAL: Generate `.js` files exclusively. Do not generate `.tsx` files.",
+    "Use standard React Native components: View, Text, Image, TouchableOpacity, ScrollView, FlatList.",
+    "All styles MUST be defined using StyleSheet.create().",
+    "User explicitly requested 'Azul Roxo Escuro' (Dark Blue-Purple). Use #4829B2 as the primary CTA and active tint color.",
+    "Implement Netflix-style horizontal rows using `<FlatList horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 12, paddingHorizontal: 16 }} />`.",
+    "The FAB (+) must be visually centered and elevated above the bottom tab bar. Use position: 'absolute', bottom: 24, alignSelf: 'center', zIndex: 999.",
+    "Ensure the UI uses a cinematic dark mode. Avoid pure black except for the absolute base layer. Use surface_1 (#0D0D16) and surface_2 (#161622) to create depth without borders being too harsh.",
+    "All interactive elements MUST include a `data-testid` attribute (e.g., `<TouchableOpacity data-testid=\"login-button\">`). Also include `testID` for native compatibility, but `data-testid` is mandatory for the testing agent."
+  ]
+}

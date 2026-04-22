@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls -la \"/c/Users/xxbru/Downloads/gameboxd-main/gameboxd-main/frontend/app/\\(tabs\\)/\")"
+    ]
+  }
+}

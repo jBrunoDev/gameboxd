@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+python-dotenv
+motor
+pymongo
+pydantic
+httpx
+bcrypt
+pytest
+requests
