@@ -17,7 +17,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useApp } from '../app/_layout';
 
-import { BACKEND_URL } from '../app/env';
+import { BACKEND_URL } from '../app/_env';
 const { height: screenHeight } = Dimensions.get('window');
 
 interface GameData {
@@ -65,7 +65,7 @@ const ExpandableGameCard: React.FC<Props> = ({ game, source = 'rawg' }) => {
   };
 
   const handleRateGame = async (stars: number) => {
-    if (!appUser) { Alert.alert('Login Necessário', 'Faça login para avaliar'); return; }
+    if (!appUser) { Alert.alert('Login NecessÃ¡rio', 'FaÃ§a login para avaliar'); return; }
 
     Animated.sequence([
       Animated.timing(starScales[stars - 1], { toValue: 1.5, duration: 120, useNativeDriver: true }),
@@ -95,7 +95,7 @@ const ExpandableGameCard: React.FC<Props> = ({ game, source = 'rawg' }) => {
   };
 
   const getRatingLabel = (rating: number) => {
-    const labels: Record<number, string> = { 1: 'Terrível', 2: 'Ruim', 3: 'Ok', 4: 'Ótimo', 5: 'Obra-prima' };
+    const labels: Record<number, string> = { 1: 'TerrÃ­vel', 2: 'Ruim', 3: 'Ok', 4: 'Ã“timo', 5: 'Obra-prima' };
     return labels[rating] ?? '';
   };
 
@@ -142,7 +142,7 @@ const ExpandableGameCard: React.FC<Props> = ({ game, source = 'rawg' }) => {
 
   const handleAddToLibrary = async (status: string) => {
     if (!appUser) {
-      Alert.alert('Login Necessário', 'Faça login para adicionar jogos');
+      Alert.alert('Login NecessÃ¡rio', 'FaÃ§a login para adicionar jogos');
       return;
     }
 
@@ -161,7 +161,7 @@ const ExpandableGameCard: React.FC<Props> = ({ game, source = 'rawg' }) => {
         setLogStatus(status);
         Alert.alert(
           'Sucesso!',
-          `Adicionado à sua shelf "${status.replace(/_/g, ' ')}"`
+          `Adicionado Ã  sua shelf "${status.replace(/_/g, ' ')}"`
         );
       } else {
         Alert.alert('Erro', 'Falha ao adicionar o jogo');
@@ -307,12 +307,12 @@ const ExpandableGameCard: React.FC<Props> = ({ game, source = 'rawg' }) => {
                   <View style={styles.platformsContainer}>
                     <Text style={styles.sectionLabel}>Plataformas</Text>
                     <Text style={styles.platformsText}>
-                      {game.platforms.join(' • ')}
+                      {game.platforms.join(' â€¢ ')}
                     </Text>
                   </View>
                 )}
 
-                {/* ── Star Rating Section ── */}
+                {/* â”€â”€ Star Rating Section â”€â”€ */}
                 <View style={styles.ratingSection}>
                   <View style={styles.ratingBlock}>
                     <Text style={styles.ratingBlockLabel}>COMUNIDADE</Text>
@@ -327,7 +327,7 @@ const ExpandableGameCard: React.FC<Props> = ({ game, source = 'rawg' }) => {
 
                   <View style={styles.ratingBlock}>
                     <Text style={styles.ratingBlockLabel}>
-                      {userRating ? `SUA NOTA  •  ${getRatingLabel(userRating)}` : 'AVALIE'}
+                      {userRating ? `SUA NOTA  â€¢  ${getRatingLabel(userRating)}` : 'AVALIE'}
                     </Text>
                     <View style={styles.starsRow}>
                       {[1, 2, 3, 4, 5].map((star) => (
@@ -349,7 +349,7 @@ const ExpandableGameCard: React.FC<Props> = ({ game, source = 'rawg' }) => {
                     </View>
                   </View>
                 </View>
-                {/* ── End Star Rating ── */}
+                {/* â”€â”€ End Star Rating â”€â”€ */}
 
                 {game.description && (
                   <View style={styles.descriptionContainer}>
@@ -366,7 +366,7 @@ const ExpandableGameCard: React.FC<Props> = ({ game, source = 'rawg' }) => {
                       color="#34C759"
                     />
                     <Text style={styles.statusText}>
-                      Está em sua shelf &quot;{logStatus.replace(/_/g, ' ')}&quot;
+                      EstÃ¡ em sua shelf &quot;{logStatus.replace(/_/g, ' ')}&quot;
                     </Text>
                   </View>
                 )}
@@ -713,7 +713,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
 
-  // ── Star Rating ──
+  // â”€â”€ Star Rating â”€â”€
   ratingSection: {
     flexDirection: 'row',
     alignItems: 'flex-start',
@@ -731,10 +731,11 @@ const styles = StyleSheet.create({
   avgRatingNum: { fontSize: 14, fontWeight: '800', color: '#F0F0F8', marginLeft: 6 },
   avgRatingCount: { fontSize: 12, color: '#8A8A9D' },
   ratingDivider: { width: 1, backgroundColor: '#1C1C28', marginHorizontal: 16, alignSelf: 'stretch' },
-  // ── End Star Rating ──
+  // â”€â”€ End Star Rating â”€â”€
   spacer: {
     height: 20,
   },
 });
 
 export default ExpandableGameCard;
+

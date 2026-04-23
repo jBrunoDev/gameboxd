@@ -1,0 +1,62 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // DESENVOLVIMENTO: Permitir tudo por enquanto
+    // PRODUCAO: Implementar Custom Auth com Clerk
+    
+    // Users
+    match /users/{userId} {
+      allow read: if true;
+      allow write: if true;
+    }
+    
+    // Game Logs
+    match /game_logs/{logId} {
+      allow read: if true;
+      allow write: if true;
+    }
+    
+    // Reviews
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Review Comments
+    match /review_comments/{commentId} {
+      allow read: if true;
+      allow write: if true;
+    }
+    
+    // Activities
+    match /activities/{activityId} {
+      allow read: if true;
+      allow write: if true;
+    }
+    
+    // Follows
+    match /follows/{followId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Follow Requests
+    match /follow_requests/{requestId} {
+      allow read: if true;
+      allow write: if true;
+    }
+    
+    // Lists
+    match /lists/{listId} {
+      allow read: if true;
+      allow write: if true;
+    }
+    
+    // Games
+    match /games/{gameId} {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}

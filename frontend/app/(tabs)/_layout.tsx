@@ -2,10 +2,14 @@ import { Tabs } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { View, StyleSheet, Platform } from 'react-native';
 import React, { useState } from 'react';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import ActionModal from '../../components/ActionModal';
 
 export default function TabLayout() {
   const [showActionModal, setShowActionModal] = useState(false);
+  const insets = useSafeAreaInsets();
+  const tabBarBottomPadding = Platform.OS === 'ios' ? Math.max(insets.bottom, 20) : Math.max(insets.bottom, 8);
+  const tabBarHeight = (Platform.OS === 'ios' ? 56 : 56) + tabBarBottomPadding;
 
   return (
     <View style={{ flex: 1, backgroundColor: '#05050A' }}>
@@ -18,8 +22,8 @@ export default function TabLayout() {
             backgroundColor: '#05050A',
             borderTopColor: '#1C1C28',
             borderTopWidth: 1,
-            height: Platform.OS === 'ios' ? 88 : 64,
-            paddingBottom: Platform.OS === 'ios' ? 24 : 8,
+            height: tabBarHeight,
+            paddingBottom: tabBarBottomPadding,
             paddingTop: 8,
           },
           tabBarLabelStyle: { fontSize: 11, fontWeight: '600' },
