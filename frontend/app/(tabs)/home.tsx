@@ -21,7 +21,7 @@ import {
 
 const { width } = Dimensions.get('window');
 const CARD_WIDTH = width * 0.38;
-
+//teste teste
 interface Game {
   id: string;
   title: string;
